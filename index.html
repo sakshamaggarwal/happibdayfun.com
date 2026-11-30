@@ -631,38 +631,11 @@ footer a:hover { text-decoration: underline; }
   color: var(--fg-dim);
   text-decoration: underline;
 }
-.reminder-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: center;
+.beehiiv-embed-wrap {
+  flex: 1 1 320px;
+  max-width: 480px;
+  min-width: 260px;
 }
-.reminder-form select,
-.reminder-form input {
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  padding: 6px 9px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--fg);
-}
-.reminder-form input {
-  min-width: 185px;
-}
-.reminder-btn {
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: var(--radius);
-  border: none;
-  background: var(--accent);
-  color: #fff;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.reminder-btn:hover { opacity: 0.92; }
 </style>
 </head>
 <body>
@@ -751,27 +724,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="reminder-bar" id="birthdayReminderSection" aria-label="30-Day Birthday Freebie Reminder">
     <div class="reminder-copy">
       <span class="reminder-title">🎂 Don't Miss "Prior Signup" Freebies — Get Your 30-Day Reminder</span>
-      <span class="reminder-sub">Free checklist sent before your birthday month &middot; Powered by <a href="https://www.beehiiv.com/?via=saksham-a" data-aff-brand="Beehiiv Partner" data-aff-type="partner_footer" target="_blank" rel="sponsored noopener noreferrer">beehiiv</a></span>
+      <span class="reminder-sub">Subscribe inline below for your birthday checklist &middot; Powered by <a href="https://www.beehiiv.com/?via=saksham-a" data-aff-brand="Beehiiv Partner" data-aff-type="partner_footer" target="_blank" rel="sponsored noopener noreferrer">beehiiv</a></span>
     </div>
-    <form class="reminder-form" id="beehiivReminderForm">
-      <select id="bdayMonth" aria-label="Your Birthday Month" required>
-        <option value="" disabled selected>Birth month…</option>
-        <option value="january">January</option>
-        <option value="february">February</option>
-        <option value="march">March</option>
-        <option value="april">April</option>
-        <option value="may">May</option>
-        <option value="june">June</option>
-        <option value="july">July</option>
-        <option value="august">August</option>
-        <option value="september">September</option>
-        <option value="october">October</option>
-        <option value="november">November</option>
-        <option value="december">December</option>
-      </select>
-      <input type="email" id="bdayEmail" placeholder="Enter your email…" aria-label="Email address" required>
-      <button type="submit" class="reminder-btn">Remind Me Free</button>
-    </form>
+    <div class="beehiiv-embed-wrap">
+      <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="d35a0f87-dda2-402a-8ceb-2ae38d8f1602"></script>
+    </div>
   </section>
 
   <!-- SEO content for search engines -->
@@ -790,7 +747,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 
   <footer>
-    <p>&copy; 2026 <a href="https://happibdayfun.com">happibdayfun.com</a> &middot; A <a href="https://sakagg.com" target="_blank" rel="noopener">Sakagg</a> project &middot; <a href="/privacy.html">Privacy &amp; Terms</a> &middot; <a href="https://happibdayfun.beehiiv.com/subscribe" target="_blank" rel="noopener">Birthday Newsletter</a> &middot; <button type="button" class="inline-link-btn" data-open-feedback>Contact / Feedback</button> (<a href="mailto:saksham@sakagg.com">saksham@sakagg.com</a>)</p>
+    <p>&copy; 2026 <a href="https://happibdayfun.com">happibdayfun.com</a> &middot; A <a href="https://sakagg.com" target="_blank" rel="noopener">Sakagg</a> project &middot; <a href="/privacy.html">Privacy &amp; Terms</a> &middot; <a href="#birthdayReminderSection">Birthday Newsletter</a> &middot; <button type="button" class="inline-link-btn" data-open-feedback>Contact / Feedback</button> (<a href="mailto:saksham@sakagg.com">saksham@sakagg.com</a>)</p>
     <p style="margin-top:4px">Freebies and rewards are subject to change. Always verify with the brand's official website or app before visiting.</p>
     <p style="margin-top:4px">Affiliate Disclosure: As an Amazon Associate and affiliate partner, happibdayfun.com may earn commissions from qualifying purchases and reward signups at no extra cost to you.</p>
   </footer>
@@ -1335,29 +1292,6 @@ feedbackForm.addEventListener("submit", async e => {
     fbSubmitBtn.disabled = false;
     fbSubmitBtn.textContent = "Send Message";
   }
-});
-
-const BEEHIIV_SUBSCRIBE_URL = "https://happibdayfun.beehiiv.com/subscribe";
-document.getElementById("beehiivReminderForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const email = document.getElementById("bdayEmail").value.trim();
-  const month = document.getElementById("bdayMonth").value || "unspecified";
-  if (!email) return;
-
-  if (typeof gtag === "function") {
-    gtag("event", "newsletter_signup", {
-      birth_month: month,
-      provider: "beehiiv"
-    });
-  }
-
-  const target = new URL(BEEHIIV_SUBSCRIBE_URL);
-  target.searchParams.set("email", email);
-  target.searchParams.set("redirect_to", "https://happibdayfun.com/?subscribed=1");
-  target.searchParams.set("utm_source", "happibdayfun.com");
-  target.searchParams.set("utm_medium", "reminder_bar");
-  target.searchParams.set("utm_campaign", `birth_month_${month}`);
-  window.open(target.toString(), "_blank", "noopener");
 });
 
 if (new URLSearchParams(window.location.search).has("subscribed")) {
