@@ -9,6 +9,7 @@
 <link rel="canonical" href="https://happibdayfun.com/">
 <meta name="author" content="Saksham Aggarwal">
 <meta name='impact-site-verification' value='48425491-8a48-421c-b414-bdcd1eba359b'>
+<meta name="google-adsense-account" content="ca-pub-4872219454484932">
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4872219454484932" crossorigin="anonymous"></script>
 <!-- Google Tag Manager -->
@@ -331,11 +332,94 @@ footer {
 footer a { color: var(--accent); text-decoration: none; }
 footer a:hover { text-decoration: underline; }
 
+/* High-CPA Cashback & Bonus Stack Banner */
+.bonus-stack {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.bonus-stack-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.bonus-stack-title {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+.bonus-stack-sub {
+  font-size: 0.7rem;
+  color: var(--fg-dim);
+}
+.bonus-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 8px;
+}
+.bonus-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  text-decoration: none;
+  color: var(--fg);
+  transition: border-color 0.15s, transform 0.12s;
+}
+.bonus-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.bonus-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.bonus-brand {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.bonus-pill {
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: var(--green-bg);
+  color: var(--green);
+  white-space: nowrap;
+}
+.bonus-pill-gift {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.bonus-desc {
+  font-size: 0.7rem;
+  color: var(--fg-dim);
+  line-height: 1.35;
+}
+
 @media (max-width: 700px) {
   table { font-size: 0.72rem; }
   th, td { padding: 5px 6px; }
   .freebie { max-width: 140px; }
   .location-cell { max-width: 120px; }
+  .bonus-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 460px) {
+  .bonus-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -349,6 +433,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h1>Happy Birthday ❤️ — Complete Freebies List 2026</h1>
     <p class="subtitle">120+ verified birthday freebies from restaurants, cafes, retail stores &amp; beauty brands. Search, filter, and sort. Updated November 2026. <a href="https://happibdayfun.com">happibdayfun.com</a></p>
   </header>
+
+  <section class="bonus-stack" aria-label="Birthday Bonus Stack">
+    <div class="bonus-stack-header">
+      <span class="bonus-stack-title">🎁 Stack Extra Cashback &amp; Birthday Perks</span>
+      <span class="bonus-stack-sub">Combine freebies below with free cashback apps &amp; Prime gifts · Partner links</span>
+    </div>
+    <div class="bonus-grid" id="bonusGrid"></div>
+  </section>
 
   <div class="search-wrap">
     <span class="icon">&#128269;</span>
@@ -428,10 +520,53 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <footer>
     <p>&copy; 2026 <a href="https://happibdayfun.com">happibdayfun.com</a> &middot; Happy Birthday ❤️ Freebies Tracker &middot; Updated November 2026</p>
     <p style="margin-top:4px">Freebies and rewards are subject to change. Always verify with the brand's official website or app before visiting.</p>
+    <p style="margin-top:4px">Affiliate Disclosure: As an Amazon Associate and affiliate partner, happibdayfun.com may earn commissions from qualifying purchases and reward signups at no extra cost to you.</p>
   </footer>
 </div>
 
 <script>
+const AMAZON_TAG = "happibdayfun-20";
+
+// Paste your approved Impact.com / CJ / Rakuten deep links here per brand to override REWARDS_LINKS:
+const AFFILIATE_OVERRIDES = {
+  // Example once approved in Impact/CJ/Rakuten:
+  // "Sephora": "https://sephora.pxf.io/YOUR_IMPACT_ID",
+  // "Ulta Beauty": "https://ulta.ztk5.net/YOUR_IMPACT_ID",
+  // "Kohl's": "https://kohls.sjv.io/YOUR_IMPACT_ID"
+};
+
+// High-CPA Cashback & Amazon Birthday Gift Cards Banner (replace cashback URLs with your personal referral/CPA links):
+const BONUS_STACK_ITEMS = [
+  {
+    brand: "Rakuten Cashback",
+    pill: "$30 Bonus",
+    pillClass: "",
+    desc: "Stack extra cashback at Sephora, Ulta, Macy's & Kohl's",
+    url: "https://www.rakuten.com/?utm_source=happibdayfun.com&utm_medium=referral"
+  },
+  {
+    brand: "Upside App",
+    pill: "Gas + Dining",
+    pillClass: "",
+    desc: "Earn cashback on gas & restaurants on your freebie run",
+    url: "https://www.upside.com/?utm_source=happibdayfun.com&utm_medium=referral"
+  },
+  {
+    brand: "Ibotta Rewards",
+    pill: "$5+ Welcome",
+    pillClass: "",
+    desc: "Cashback on birthday drinks, cake & grocery receipts",
+    url: "https://home.ibotta.com/?utm_source=happibdayfun.com&utm_medium=referral"
+  },
+  {
+    brand: "Amazon Birthday Gifts",
+    pill: "Prime Deals",
+    pillClass: "bonus-pill-gift",
+    desc: "Last-minute birthday gifts & instant eGift cards",
+    url: `https://www.amazon.com/gcx/Birthday-Gifts/gfhz/events/?categoryId=birthday-gifts&tag=${AMAZON_TAG}`
+  }
+];
+
 const REWARDS_LINKS = {
   "Denny's":"https://www.dennys.com/rewards",
   "Krispy Kreme":"https://www.krispykreme.com/rewards",
@@ -684,6 +819,45 @@ function filterData() {
   });
 }
 
+function getMonetizedLink(name) {
+  if (AFFILIATE_OVERRIDES[name]) return AFFILIATE_OVERRIDES[name];
+  const raw = REWARDS_LINKS[name];
+  if (!raw) return null;
+  try {
+    const u = new URL(raw);
+    if (!u.searchParams.has("utm_source")) {
+      u.searchParams.set("utm_source", "happibdayfun.com");
+      u.searchParams.set("utm_medium", "referral");
+    }
+    return u.toString();
+  } catch (err) {
+    return raw;
+  }
+}
+
+function trackOutboundClick(brand, linkType) {
+  if (typeof gtag === "function") {
+    gtag("event", "affiliate_click", {
+      brand_name: brand,
+      link_type: linkType
+    });
+  }
+}
+
+function renderBonusStack() {
+  const grid = document.getElementById("bonusGrid");
+  if (!grid) return;
+  grid.innerHTML = BONUS_STACK_ITEMS.map(item => `
+    <a class="bonus-card" href="${esc(item.url)}" data-aff-brand="${esc(item.brand)}" data-aff-type="bonus_stack" target="_blank" rel="sponsored noopener noreferrer">
+      <div class="bonus-card-top">
+        <span class="bonus-brand">${esc(item.brand)}</span>
+        <span class="bonus-pill ${esc(item.pillClass)}">${esc(item.pill)}</span>
+      </div>
+      <div class="bonus-desc">${esc(item.desc)}</div>
+    </a>
+  `).join("");
+}
+
 function render() {
   const filtered = sortData(filterData());
   const tbody = document.getElementById("tbody");
@@ -702,7 +876,7 @@ function render() {
       <td><span class="badge ${windowBadge[d.window]||'badge-unclear'}">${esc(d.window)}</span></td>
       <td class="location-cell">${esc(d.location||'—')}</td>
       <td class="hours-cell">${esc(d.hours)}</td>
-      <td>${(()=>{const u=REWARDS_LINKS[d.name];return u?'<a class="aff-btn" href="'+u+'" target="_blank" rel="noopener noreferrer">Join Free</a>':'<span class="aff-na">—</span>';})()}</td>
+      <td>${(()=>{const u=getMonetizedLink(d.name);const rel=AFFILIATE_OVERRIDES[d.name]?'sponsored noopener noreferrer':'noopener noreferrer';return u?'<a class="aff-btn" href="'+esc(u)+'" data-aff-brand="'+esc(d.name)+'" data-aff-type="rewards_table" target="_blank" rel="'+rel+'">Join Free</a>':'<span class="aff-na">—</span>';})()}</td>
     </tr>`).join("");
   }
 
@@ -717,6 +891,13 @@ function render() {
 }
 
 function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+
+document.addEventListener("click", e => {
+  const link = e.target.closest("[data-aff-brand]");
+  if (link) {
+    trackOutboundClick(link.dataset.affBrand, link.dataset.affType || "outbound");
+  }
+});
 
 document.querySelectorAll(".chip").forEach(chip => {
   chip.addEventListener("click", () => {
@@ -745,6 +926,7 @@ document.getElementById("search").addEventListener("input", e => {
   render();
 });
 
+renderBonusStack();
 render();
 </script>
 </body>
