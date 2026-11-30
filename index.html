@@ -594,14 +594,25 @@ footer a:hover { text-decoration: underline; }
   background: var(--accent-soft);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 10px 12px;
-  margin-bottom: 12px;
+  padding: 12px 14px;
+  margin-top: 18px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
 }
+.sub-toast {
+  background: var(--green-bg);
+  color: var(--green);
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  padding: 9px 12px;
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.sub-toast[hidden] { display: none; }
 .reminder-copy {
   flex: 1 1 260px;
 }
@@ -665,38 +676,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="subtitle">120+ verified birthday freebies from restaurants, cafes, retail stores &amp; beauty brands. Search, filter, and sort. Updated November 2026. <a href="https://happibdayfun.com">happibdayfun.com</a></p>
   </header>
 
+  <div id="subscribedToast" class="sub-toast" hidden role="status">
+    ✅ You're subscribed! Check your inbox for your 124+ Birthday Freebies checklist.
+  </div>
+
   <section class="bonus-stack" aria-label="Birthday Bonus Stack">
     <div class="bonus-stack-header">
       <span class="bonus-stack-title">🎁 Stack Extra Cashback &amp; Birthday Perks</span>
       <span class="bonus-stack-sub">Combine freebies below with free cashback apps &amp; Prime gifts · Partner links</span>
     </div>
     <div class="bonus-grid" id="bonusGrid"></div>
-  </section>
-
-  <section class="reminder-bar" aria-label="30-Day Birthday Freebie Reminder">
-    <div class="reminder-copy">
-      <span class="reminder-title">🎂 Don't Miss "Prior Signup" Freebies — Get Your 30-Day Reminder</span>
-      <span class="reminder-sub">Free checklist sent before your birthday month &middot; Powered by <a href="https://www.beehiiv.com/?via=saksham-a" data-aff-brand="Beehiiv Partner" data-aff-type="partner_footer" target="_blank" rel="sponsored noopener noreferrer">beehiiv</a></span>
-    </div>
-    <form class="reminder-form" id="beehiivReminderForm">
-      <select id="bdayMonth" aria-label="Your Birthday Month" required>
-        <option value="" disabled selected>Birth month…</option>
-        <option value="january">January</option>
-        <option value="february">February</option>
-        <option value="march">March</option>
-        <option value="april">April</option>
-        <option value="may">May</option>
-        <option value="june">June</option>
-        <option value="july">July</option>
-        <option value="august">August</option>
-        <option value="september">September</option>
-        <option value="october">October</option>
-        <option value="november">November</option>
-        <option value="december">December</option>
-      </select>
-      <input type="email" id="bdayEmail" placeholder="Enter your email…" aria-label="Email address" required>
-      <button type="submit" class="reminder-btn">Remind Me Free</button>
-    </form>
   </section>
 
   <div class="search-wrap">
@@ -758,6 +747,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="legend-item"><span class="badge badge-advance">Prior signup</span> Needs advance enrollment</div>
     <div class="legend-item"><span class="aff-btn" style="pointer-events:none">Join Free</span> Sign up for rewards</div>
   </div>
+
+  <section class="reminder-bar" id="birthdayReminderSection" aria-label="30-Day Birthday Freebie Reminder">
+    <div class="reminder-copy">
+      <span class="reminder-title">🎂 Don't Miss "Prior Signup" Freebies — Get Your 30-Day Reminder</span>
+      <span class="reminder-sub">Free checklist sent before your birthday month &middot; Powered by <a href="https://www.beehiiv.com/?via=saksham-a" data-aff-brand="Beehiiv Partner" data-aff-type="partner_footer" target="_blank" rel="sponsored noopener noreferrer">beehiiv</a></span>
+    </div>
+    <form class="reminder-form" id="beehiivReminderForm">
+      <select id="bdayMonth" aria-label="Your Birthday Month" required>
+        <option value="" disabled selected>Birth month…</option>
+        <option value="january">January</option>
+        <option value="february">February</option>
+        <option value="march">March</option>
+        <option value="april">April</option>
+        <option value="may">May</option>
+        <option value="june">June</option>
+        <option value="july">July</option>
+        <option value="august">August</option>
+        <option value="september">September</option>
+        <option value="october">October</option>
+        <option value="november">November</option>
+        <option value="december">December</option>
+      </select>
+      <input type="email" id="bdayEmail" placeholder="Enter your email…" aria-label="Email address" required>
+      <button type="submit" class="reminder-btn">Remind Me Free</button>
+    </form>
+  </section>
 
   <!-- SEO content for search engines -->
   <section class="seo-content">
@@ -1345,15 +1360,18 @@ document.getElementById("beehiivReminderForm").addEventListener("submit", e => {
   window.open(target.toString(), "_blank", "noopener");
 });
 
-if (new URLSearchParams(window.location.search).get("subscribed") === "1") {
+if (new URLSearchParams(window.location.search).has("subscribed")) {
+  const toastEl = document.getElementById("subscribedToast");
+  if (toastEl) toastEl.hidden = false;
   const titleEl = document.querySelector(".reminder-title");
   if (titleEl) {
-    titleEl.textContent = "✅ You're subscribed! Check your inbox for your 120+ Birthday Freebies checklist.";
+    titleEl.textContent = "✅ You're subscribed! Check your inbox for your 124+ Birthday Freebies checklist.";
   }
 }
 
 renderBonusStack();
 render();
 </script>
+<script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
 </body>
 </html>
