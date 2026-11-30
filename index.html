@@ -421,6 +421,148 @@ footer a:hover { text-decoration: underline; }
 @media (max-width: 460px) {
   .bonus-grid { grid-template-columns: 1fr; }
 }
+
+/* Contact / Feedback Floating Button & Modal */
+.feedback-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 900;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: border-color 0.15s, transform 0.12s;
+}
+.feedback-fab:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+.inline-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: none;
+}
+.inline-link-btn:hover { text-decoration: underline; }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+}
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--fg-dim);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+.modal-sub {
+  font-size: 0.74rem;
+  color: var(--fg-dim);
+  margin: 0 0 12px;
+}
+.form-field {
+  margin-bottom: 10px;
+}
+.form-field label {
+  display: block;
+  font-size: 0.73rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--fg);
+}
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--fg);
+}
+.form-field textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+.modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+.btn-submit {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: var(--radius);
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+.btn-submit:disabled { opacity: 0.65; cursor: wait; }
+.form-status {
+  font-size: 0.73rem;
+  margin-top: 8px;
+  line-height: 1.35;
+}
+.form-status.ok { color: var(--green); }
+.form-status.err { color: var(--red); }
 </style>
 </head>
 <body>
@@ -431,7 +573,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="container">
   <header>
     <h1>Happy Birthday ❤️ — Complete Freebies List 2026</h1>
-    <p class="subtitle">120+ verified birthday freebies from restaurants, cafes, retail stores &amp; beauty brands. Search, filter, and sort. Updated November 2026. <a href="https://happibdayfun.com">happibdayfun.com</a></p>
+    <p class="subtitle">120+ verified birthday freebies from restaurants, cafes, retail stores &amp; beauty brands. Search, filter, and sort. Updated November 2026. <a href="https://happibdayfun.com">happibdayfun.com</a> &middot; <button type="button" class="inline-link-btn" data-open-feedback>Contact / Feedback</button></p>
   </header>
 
   <section class="bonus-stack" aria-label="Birthday Bonus Stack">
@@ -518,10 +660,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 
   <footer>
-    <p>&copy; 2026 <a href="https://happibdayfun.com">happibdayfun.com</a> &middot; Happy Birthday ❤️ Freebies Tracker &middot; Updated November 2026</p>
+    <p>&copy; 2026 <a href="https://happibdayfun.com">happibdayfun.com</a> &middot; A <a href="https://sakagg.com" target="_blank" rel="noopener">Sakagg</a> project &middot; Updated November 2026 &middot; <button type="button" class="inline-link-btn" data-open-feedback>Contact / Feedback</button> (<a href="mailto:saksham@sakagg.com">saksham@sakagg.com</a>)</p>
     <p style="margin-top:4px">Freebies and rewards are subject to change. Always verify with the brand's official website or app before visiting.</p>
     <p style="margin-top:4px">Affiliate Disclosure: As an Amazon Associate and affiliate partner, happibdayfun.com may earn commissions from qualifying purchases and reward signups at no extra cost to you.</p>
   </footer>
+</div>
+
+<button type="button" class="feedback-fab" data-open-feedback aria-label="Contact Us or Send Feedback">
+  <span>&#128172;</span> Contact / Feedback
+</button>
+
+<div class="modal-backdrop" id="feedbackModal" hidden role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+  <div class="modal-card">
+    <div class="modal-top">
+      <h2 class="modal-title" id="feedbackTitle">Contact Us / Feedback</h2>
+      <button type="button" class="modal-close" id="closeFeedbackBtn" aria-label="Close">&times;</button>
+    </div>
+    <p class="modal-sub">Spot a new birthday deal, an expired offer, or have a partnership inquiry? Messages go directly to <strong>saksham@sakagg.com</strong> (Sakagg).</p>
+    <form id="feedbackForm">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="form-field">
+        <label for="fbName">Your Name</label>
+        <input type="text" id="fbName" name="name" placeholder="Jane Doe" required maxlength="100">
+      </div>
+      <div class="form-field">
+        <label for="fbEmail">Your Email</label>
+        <input type="email" id="fbEmail" name="email" placeholder="you@example.com" required maxlength="140">
+      </div>
+      <div class="form-field">
+        <label for="fbMsg">Message</label>
+        <textarea id="fbMsg" name="message" placeholder="Tell us your feedback, missing freebie, or question…" required maxlength="2000"></textarea>
+      </div>
+      <div class="modal-actions">
+        <a id="fbMailtoFallback" href="mailto:saksham@sakagg.com" style="font-size:0.72rem;color:var(--fg-dim);text-decoration:underline;">Or open in email app</a>
+        <button type="submit" class="btn-submit" id="fbSubmitBtn">Send Message</button>
+      </div>
+      <div class="form-status" id="fbStatus" aria-live="polite"></div>
+    </form>
+  </div>
 </div>
 
 <script>
@@ -924,6 +1100,101 @@ document.querySelectorAll("th[data-col]").forEach(th => {
 document.getElementById("search").addEventListener("input", e => {
   searchTerm = e.target.value;
   render();
+});
+
+const feedbackModal = document.getElementById("feedbackModal");
+const feedbackForm = document.getElementById("feedbackForm");
+const fbStatus = document.getElementById("fbStatus");
+const fbSubmitBtn = document.getElementById("fbSubmitBtn");
+const fbMailtoFallback = document.getElementById("fbMailtoFallback");
+
+function buildMailtoHref() {
+  const name = document.getElementById("fbName").value.trim();
+  const email = document.getElementById("fbEmail").value.trim();
+  const msg = document.getElementById("fbMsg").value.trim();
+  const subject = encodeURIComponent(`HappiBdayFun Feedback${name ? " from " + name : ""}`);
+  const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${msg}`);
+  return `mailto:saksham@sakagg.com?subject=${subject}&body=${body}`;
+}
+
+function openFeedbackModal() {
+  fbStatus.textContent = "";
+  fbStatus.className = "form-status";
+  feedbackModal.hidden = false;
+  document.getElementById("fbName").focus();
+}
+
+function closeFeedbackModal() {
+  feedbackModal.hidden = true;
+}
+
+document.querySelectorAll("[data-open-feedback]").forEach(btn => {
+  btn.addEventListener("click", openFeedbackModal);
+});
+document.getElementById("closeFeedbackBtn").addEventListener("click", closeFeedbackModal);
+feedbackModal.addEventListener("click", e => {
+  if (e.target === feedbackModal) closeFeedbackModal();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !feedbackModal.hidden) closeFeedbackModal();
+});
+
+["fbName", "fbEmail", "fbMsg"].forEach(id => {
+  document.getElementById(id).addEventListener("input", () => {
+    fbMailtoFallback.href = buildMailtoHref();
+  });
+});
+
+feedbackForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  const honey = feedbackForm.querySelector("[name='_honey']").value;
+  if (honey) return;
+
+  const name = document.getElementById("fbName").value.trim();
+  const email = document.getElementById("fbEmail").value.trim();
+  const message = document.getElementById("fbMsg").value.trim();
+  fbMailtoFallback.href = buildMailtoHref();
+
+  fbSubmitBtn.disabled = true;
+  fbSubmitBtn.textContent = "Sending…";
+  fbStatus.textContent = "";
+  fbStatus.className = "form-status";
+
+  try {
+    const res = await fetch("https://formsubmit.co/ajax/saksham@sakagg.com", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        _replyto: email,
+        _subject: `HappiBdayFun Feedback from ${name}`,
+        message,
+        _captcha: "false"
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.success !== "false" && data.success !== false) {
+      fbStatus.className = "form-status ok";
+      fbStatus.textContent = "Thanks! Your message has been sent to saksham@sakagg.com.";
+      if (typeof gtag === "function") {
+        gtag("event", "contact_submit", { destination: "saksham@sakagg.com" });
+      }
+      feedbackForm.reset();
+    } else {
+      throw new Error(data.message || "Form endpoint needs activation");
+    }
+  } catch (err) {
+    fbStatus.className = "form-status err";
+    fbStatus.innerHTML = "Opening your email client to send directly to <strong>saksham@sakagg.com</strong>…";
+    window.location.href = buildMailtoHref();
+  } finally {
+    fbSubmitBtn.disabled = false;
+    fbSubmitBtn.textContent = "Send Message";
+  }
 });
 
 renderBonusStack();
