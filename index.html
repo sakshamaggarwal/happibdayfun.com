@@ -9,6 +9,7 @@
 <link rel="canonical" href="https://happibdayfun.com/">
 <meta name="author" content="Saksham Aggarwal">
 <meta name='impact-site-verification' value='48425491-8a48-421c-b414-bdcd1eba359b'>
+<meta name="google-adsense-account" content="ca-pub-4872219454484932">
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4872219454484932" crossorigin="anonymous"></script>
 <!-- Google Tag Manager -->
@@ -331,12 +332,237 @@ footer {
 footer a { color: var(--accent); text-decoration: none; }
 footer a:hover { text-decoration: underline; }
 
+/* High-CPA Cashback & Bonus Stack Banner */
+.bonus-stack {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.bonus-stack-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.bonus-stack-title {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+.bonus-stack-sub {
+  font-size: 0.7rem;
+  color: var(--fg-dim);
+}
+.bonus-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 8px;
+}
+.bonus-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  text-decoration: none;
+  color: var(--fg);
+  transition: border-color 0.15s, transform 0.12s;
+}
+.bonus-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.bonus-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.bonus-brand {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.bonus-pill {
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: var(--green-bg);
+  color: var(--green);
+  white-space: nowrap;
+}
+.bonus-pill-gift {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.bonus-desc {
+  font-size: 0.7rem;
+  color: var(--fg-dim);
+  line-height: 1.35;
+}
+
 @media (max-width: 700px) {
   table { font-size: 0.72rem; }
   th, td { padding: 5px 6px; }
   .freebie { max-width: 140px; }
   .location-cell { max-width: 120px; }
+  .bonus-grid { grid-template-columns: 1fr 1fr; }
 }
+@media (max-width: 460px) {
+  .bonus-grid { grid-template-columns: 1fr; }
+}
+
+/* Contact / Feedback Floating Button & Modal */
+.feedback-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 900;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: border-color 0.15s, transform 0.12s;
+}
+.feedback-fab:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+.inline-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: none;
+}
+.inline-link-btn:hover { text-decoration: underline; }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+}
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--fg-dim);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+.modal-sub {
+  font-size: 0.74rem;
+  color: var(--fg-dim);
+  margin: 0 0 12px;
+}
+.form-field {
+  margin-bottom: 10px;
+}
+.form-field label {
+  display: block;
+  font-size: 0.73rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--fg);
+}
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--fg);
+}
+.form-field textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+.modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+.btn-submit {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: var(--radius);
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+.btn-submit:disabled { opacity: 0.65; cursor: wait; }
+.form-status {
+  font-size: 0.73rem;
+  margin-top: 8px;
+  line-height: 1.35;
+}
+.form-status.ok { color: var(--green); }
+.form-status.err { color: var(--red); }
 </style>
 </head>
 <body>
@@ -347,8 +573,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="container">
   <header>
     <h1>Happy Birthday ❤️ — Complete Freebies List 2026</h1>
-    <p class="subtitle">120+ verified birthday freebies from restaurants, cafes, retail stores &amp; beauty brands. Search, filter, and sort. Updated November 2026. <a href="https://happibdayfun.com">happibdayfun.com</a></p>
+    <p class="subtitle">120+ verified birthday freebies from restaurants, cafes, retail stores &amp; beauty brands. Search, filter, and sort. Updated November 2026. <a href="https://happibdayfun.com">happibdayfun.com</a> &middot; <button type="button" class="inline-link-btn" data-open-feedback>Contact / Feedback</button></p>
   </header>
+
+  <section class="bonus-stack" aria-label="Birthday Bonus Stack">
+    <div class="bonus-stack-header">
+      <span class="bonus-stack-title">🎁 Stack Extra Cashback &amp; Birthday Perks</span>
+      <span class="bonus-stack-sub">Combine freebies below with free cashback apps &amp; Prime gifts · Partner links</span>
+    </div>
+    <div class="bonus-grid" id="bonusGrid"></div>
+  </section>
 
   <div class="search-wrap">
     <span class="icon">&#128269;</span>
@@ -426,12 +660,89 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 
   <footer>
-    <p>&copy; 2026 <a href="https://happibdayfun.com">happibdayfun.com</a> &middot; Happy Birthday ❤️ Freebies Tracker &middot; Updated November 2026</p>
+    <p>&copy; 2026 <a href="https://happibdayfun.com">happibdayfun.com</a> &middot; A <a href="https://sakagg.com" target="_blank" rel="noopener">Sakagg</a> project &middot; Updated November 2026 &middot; <button type="button" class="inline-link-btn" data-open-feedback>Contact / Feedback</button> (<a href="mailto:saksham@sakagg.com">saksham@sakagg.com</a>)</p>
     <p style="margin-top:4px">Freebies and rewards are subject to change. Always verify with the brand's official website or app before visiting.</p>
+    <p style="margin-top:4px">Affiliate Disclosure: As an Amazon Associate and affiliate partner, happibdayfun.com may earn commissions from qualifying purchases and reward signups at no extra cost to you.</p>
   </footer>
 </div>
 
+<button type="button" class="feedback-fab" data-open-feedback aria-label="Contact Us or Send Feedback">
+  <span>&#128172;</span> Contact / Feedback
+</button>
+
+<div class="modal-backdrop" id="feedbackModal" hidden role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+  <div class="modal-card">
+    <div class="modal-top">
+      <h2 class="modal-title" id="feedbackTitle">Contact Us / Feedback</h2>
+      <button type="button" class="modal-close" id="closeFeedbackBtn" aria-label="Close">&times;</button>
+    </div>
+    <p class="modal-sub">Spot a new birthday deal, an expired offer, or have a partnership inquiry? Messages go directly to <strong>saksham@sakagg.com</strong> (Sakagg).</p>
+    <form id="feedbackForm">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="form-field">
+        <label for="fbName">Your Name</label>
+        <input type="text" id="fbName" name="name" placeholder="Jane Doe" required maxlength="100">
+      </div>
+      <div class="form-field">
+        <label for="fbEmail">Your Email</label>
+        <input type="email" id="fbEmail" name="email" placeholder="you@example.com" required maxlength="140">
+      </div>
+      <div class="form-field">
+        <label for="fbMsg">Message</label>
+        <textarea id="fbMsg" name="message" placeholder="Tell us your feedback, missing freebie, or question…" required maxlength="2000"></textarea>
+      </div>
+      <div class="modal-actions">
+        <a id="fbMailtoFallback" href="mailto:saksham@sakagg.com" style="font-size:0.72rem;color:var(--fg-dim);text-decoration:underline;">Or open in email app</a>
+        <button type="submit" class="btn-submit" id="fbSubmitBtn">Send Message</button>
+      </div>
+      <div class="form-status" id="fbStatus" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+
 <script>
+const AMAZON_TAG = "happibdayfun-20";
+
+// Paste your approved Impact.com / CJ / Rakuten deep links here per brand to override REWARDS_LINKS:
+const AFFILIATE_OVERRIDES = {
+  // Example once approved in Impact/CJ/Rakuten:
+  // "Sephora": "https://sephora.pxf.io/YOUR_IMPACT_ID",
+  // "Ulta Beauty": "https://ulta.ztk5.net/YOUR_IMPACT_ID",
+  // "Kohl's": "https://kohls.sjv.io/YOUR_IMPACT_ID"
+};
+
+// High-CPA Cashback & Amazon Birthday Gift Cards Banner (replace cashback URLs with your personal referral/CPA links):
+const BONUS_STACK_ITEMS = [
+  {
+    brand: "Rakuten Cashback",
+    pill: "$30 Bonus",
+    pillClass: "",
+    desc: "Stack extra cashback at Sephora, Ulta, Macy's & Kohl's",
+    url: "https://www.rakuten.com/?utm_source=happibdayfun.com&utm_medium=referral"
+  },
+  {
+    brand: "Upside App",
+    pill: "Gas + Dining",
+    pillClass: "",
+    desc: "Earn cashback on gas & restaurants on your freebie run",
+    url: "https://www.upside.com/?utm_source=happibdayfun.com&utm_medium=referral"
+  },
+  {
+    brand: "Ibotta Rewards",
+    pill: "$5+ Welcome",
+    pillClass: "",
+    desc: "Cashback on birthday drinks, cake & grocery receipts",
+    url: "https://home.ibotta.com/?utm_source=happibdayfun.com&utm_medium=referral"
+  },
+  {
+    brand: "Amazon Birthday Gifts",
+    pill: "Prime Deals",
+    pillClass: "bonus-pill-gift",
+    desc: "Last-minute birthday gifts & instant eGift cards",
+    url: `https://www.amazon.com/gcx/Birthday-Gifts/gfhz/events/?categoryId=birthday-gifts&tag=${AMAZON_TAG}`
+  }
+];
+
 const REWARDS_LINKS = {
   "Denny's":"https://www.dennys.com/rewards",
   "Krispy Kreme":"https://www.krispykreme.com/rewards",
@@ -684,6 +995,45 @@ function filterData() {
   });
 }
 
+function getMonetizedLink(name) {
+  if (AFFILIATE_OVERRIDES[name]) return AFFILIATE_OVERRIDES[name];
+  const raw = REWARDS_LINKS[name];
+  if (!raw) return null;
+  try {
+    const u = new URL(raw);
+    if (!u.searchParams.has("utm_source")) {
+      u.searchParams.set("utm_source", "happibdayfun.com");
+      u.searchParams.set("utm_medium", "referral");
+    }
+    return u.toString();
+  } catch (err) {
+    return raw;
+  }
+}
+
+function trackOutboundClick(brand, linkType) {
+  if (typeof gtag === "function") {
+    gtag("event", "affiliate_click", {
+      brand_name: brand,
+      link_type: linkType
+    });
+  }
+}
+
+function renderBonusStack() {
+  const grid = document.getElementById("bonusGrid");
+  if (!grid) return;
+  grid.innerHTML = BONUS_STACK_ITEMS.map(item => `
+    <a class="bonus-card" href="${esc(item.url)}" data-aff-brand="${esc(item.brand)}" data-aff-type="bonus_stack" target="_blank" rel="sponsored noopener noreferrer">
+      <div class="bonus-card-top">
+        <span class="bonus-brand">${esc(item.brand)}</span>
+        <span class="bonus-pill ${esc(item.pillClass)}">${esc(item.pill)}</span>
+      </div>
+      <div class="bonus-desc">${esc(item.desc)}</div>
+    </a>
+  `).join("");
+}
+
 function render() {
   const filtered = sortData(filterData());
   const tbody = document.getElementById("tbody");
@@ -702,7 +1052,7 @@ function render() {
       <td><span class="badge ${windowBadge[d.window]||'badge-unclear'}">${esc(d.window)}</span></td>
       <td class="location-cell">${esc(d.location||'—')}</td>
       <td class="hours-cell">${esc(d.hours)}</td>
-      <td>${(()=>{const u=REWARDS_LINKS[d.name];return u?'<a class="aff-btn" href="'+u+'" target="_blank" rel="noopener noreferrer">Join Free</a>':'<span class="aff-na">—</span>';})()}</td>
+      <td>${(()=>{const u=getMonetizedLink(d.name);const rel=AFFILIATE_OVERRIDES[d.name]?'sponsored noopener noreferrer':'noopener noreferrer';return u?'<a class="aff-btn" href="'+esc(u)+'" data-aff-brand="'+esc(d.name)+'" data-aff-type="rewards_table" target="_blank" rel="'+rel+'">Join Free</a>':'<span class="aff-na">—</span>';})()}</td>
     </tr>`).join("");
   }
 
@@ -717,6 +1067,13 @@ function render() {
 }
 
 function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+
+document.addEventListener("click", e => {
+  const link = e.target.closest("[data-aff-brand]");
+  if (link) {
+    trackOutboundClick(link.dataset.affBrand, link.dataset.affType || "outbound");
+  }
+});
 
 document.querySelectorAll(".chip").forEach(chip => {
   chip.addEventListener("click", () => {
@@ -745,6 +1102,102 @@ document.getElementById("search").addEventListener("input", e => {
   render();
 });
 
+const feedbackModal = document.getElementById("feedbackModal");
+const feedbackForm = document.getElementById("feedbackForm");
+const fbStatus = document.getElementById("fbStatus");
+const fbSubmitBtn = document.getElementById("fbSubmitBtn");
+const fbMailtoFallback = document.getElementById("fbMailtoFallback");
+
+function buildMailtoHref() {
+  const name = document.getElementById("fbName").value.trim();
+  const email = document.getElementById("fbEmail").value.trim();
+  const msg = document.getElementById("fbMsg").value.trim();
+  const subject = encodeURIComponent(`HappiBdayFun Feedback${name ? " from " + name : ""}`);
+  const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${msg}`);
+  return `mailto:saksham@sakagg.com?subject=${subject}&body=${body}`;
+}
+
+function openFeedbackModal() {
+  fbStatus.textContent = "";
+  fbStatus.className = "form-status";
+  feedbackModal.hidden = false;
+  document.getElementById("fbName").focus();
+}
+
+function closeFeedbackModal() {
+  feedbackModal.hidden = true;
+}
+
+document.querySelectorAll("[data-open-feedback]").forEach(btn => {
+  btn.addEventListener("click", openFeedbackModal);
+});
+document.getElementById("closeFeedbackBtn").addEventListener("click", closeFeedbackModal);
+feedbackModal.addEventListener("click", e => {
+  if (e.target === feedbackModal) closeFeedbackModal();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !feedbackModal.hidden) closeFeedbackModal();
+});
+
+["fbName", "fbEmail", "fbMsg"].forEach(id => {
+  document.getElementById(id).addEventListener("input", () => {
+    fbMailtoFallback.href = buildMailtoHref();
+  });
+});
+
+feedbackForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  const honey = feedbackForm.querySelector("[name='_honey']").value;
+  if (honey) return;
+
+  const name = document.getElementById("fbName").value.trim();
+  const email = document.getElementById("fbEmail").value.trim();
+  const message = document.getElementById("fbMsg").value.trim();
+  fbMailtoFallback.href = buildMailtoHref();
+
+  fbSubmitBtn.disabled = true;
+  fbSubmitBtn.textContent = "Sending…";
+  fbStatus.textContent = "";
+  fbStatus.className = "form-status";
+
+  try {
+    const res = await fetch("https://formsubmit.co/ajax/saksham@sakagg.com", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        _replyto: email,
+        _subject: `HappiBdayFun Feedback from ${name}`,
+        message,
+        _captcha: "false"
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.success !== "false" && data.success !== false) {
+      fbStatus.className = "form-status ok";
+      fbStatus.textContent = "Thanks! Your message has been sent to saksham@sakagg.com.";
+      if (typeof gtag === "function") {
+        gtag("event", "contact_submit", { destination: "saksham@sakagg.com" });
+      }
+      feedbackForm.reset();
+    } else {
+      throw new Error(data.message || "Form endpoint needs activation");
+    }
+  } catch (err) {
+    fbStatus.className = "form-status err";
+    fbStatus.innerHTML = "Opening your email client to send directly to <strong>saksham@sakagg.com</strong>…";
+    window.location.href = buildMailtoHref();
+  } finally {
+    fbSubmitBtn.disabled = false;
+    fbSubmitBtn.textContent = "Send Message";
+  }
+});
+
+renderBonusStack();
 render();
 </script>
 </body>
