@@ -61,7 +61,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "@type": "ItemList",
       "name": "Birthday Freebies",
       "description": "Verified birthday freebies from restaurants, cafes, retail stores, and beauty brands",
-      "numberOfItems": 120,
+      "numberOfItems": 124,
       "itemListOrder": "https://schema.org/ItemListUnordered"
     }
   },
@@ -949,7 +949,12 @@ const REWARDS_LINKS = {
   "Salt & Straw":"https://saltandstraw.com/pages/loyalty",
   "Insomnia Cookies":"https://insomniacookies.com/rewards",
   "Hooters":"https://www.hooters.com/hootclub",
-  "Edible Arrangements":"https://www.ediblearrangements.com/edible-rewards"
+  "Edible Arrangements":"https://www.ediblearrangements.com/edible-rewards",
+  "Kendra Scott":"https://www.kendrascott.com/loyalty/",
+  "Target":"https://www.target.com/circle",
+  "Caribou Coffee":"https://www.cariboucoffee.com/caribou-perks/",
+  "IKEA":"https://www.ikea.com/us/en/ikea-family/",
+  "Kiehl's":"https://www.kiehls.com/my-kiehls-rewards.html"
 };
 
 const DATA = [
@@ -1073,6 +1078,11 @@ const DATA = [
   {name:"Logan's Roadhouse",freebie:"Free dessert (Rewards)",cat:"Dessert",signup:"advance",window:"Today only",location:"Southeast US",hours:"11AM-10PM",dist:0},
   {name:"Perkins",freebie:"Free Magnificent Seven breakfast (email club)",cat:"Food",signup:"advance",window:"Today only",location:"Midwest US",hours:"6AM-10PM",dist:0},
   {name:"Bob Evans",freebie:"Free meal or dessert (email club)",cat:"Food",signup:"advance",window:"Today only",location:"Midwest / East US",hours:"6AM-9PM",dist:0},
+  {name:"Kendra Scott",freebie:"50% off one fashion jewelry item + 25% off fine",cat:"Retail",signup:"sameday",window:"Birthday month",location:"Nationwide + online",hours:"10AM-8PM",dist:0},
+  {name:"Target",freebie:"5% off entire birthday purchase (Target Circle)",cat:"Retail",signup:"advance",window:"Birthday month",location:"Nationwide + online",hours:"8AM-10PM",dist:0},
+  {name:"Caribou Coffee",freebie:"Free birthday drink of any size (Caribou Perks)",cat:"Drinks",signup:"advance",window:"~1-2 weeks",location:"Midwest / Nationwide",hours:"5:30AM-8PM",dist:0},
+  {name:"IKEA",freebie:"$10 off coupon + free birthday treat (IKEA Family)",cat:"Retail",signup:"advance",window:"Birthday month",location:"Major metro areas",hours:"10AM-9PM",dist:0},
+  {name:"Kiehl's",freebie:"Free deluxe birthday skincare gift (My Kiehl's)",cat:"Beauty",signup:"advance",window:"Birthday month",location:"Nationwide + online",hours:"10AM-8PM",dist:0},
 ];
 
 const signupOrder = {walkin:0, sameday:1, unclear:2, advance:3};
@@ -1328,11 +1338,19 @@ document.getElementById("beehiivReminderForm").addEventListener("submit", e => {
 
   const target = new URL(BEEHIIV_SUBSCRIBE_URL);
   target.searchParams.set("email", email);
+  target.searchParams.set("redirect_to", "https://happibdayfun.com/?subscribed=1");
   target.searchParams.set("utm_source", "happibdayfun.com");
   target.searchParams.set("utm_medium", "reminder_bar");
   target.searchParams.set("utm_campaign", `birth_month_${month}`);
   window.open(target.toString(), "_blank", "noopener");
 });
+
+if (new URLSearchParams(window.location.search).get("subscribed") === "1") {
+  const titleEl = document.querySelector(".reminder-title");
+  if (titleEl) {
+    titleEl.textContent = "✅ You're subscribed! Check your inbox for your 120+ Birthday Freebies checklist.";
+  }
+}
 
 renderBonusStack();
 render();
