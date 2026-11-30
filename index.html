@@ -7,6 +7,7 @@
 <meta name="description" content="120+ birthday freebies for 2026. Free food, drinks, desserts, retail & beauty gifts. Filter by walk-in, same-day signup or rewards program. Updated monthly.">
 <meta name="keywords" content="birthday freebies, birthday rewards, free birthday food, birthday deals 2026, birthday discounts, free birthday dessert, birthday loyalty programs, Starbucks birthday, Sephora birthday gift, Denny's birthday">
 <link rel="canonical" href="https://happibdayfun.com/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
 <meta name="author" content="Saksham Aggarwal">
 <meta name='impact-site-verification' value='48425491-8a48-421c-b414-bdcd1eba359b'>
 <meta name="google-adsense-account" content="ca-pub-4872219454484932">
@@ -43,26 +44,50 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <!-- JSON-LD Structured Data -->
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Happy Birthday ❤️ — 120+ Free Birthday Rewards & Deals 2026",
-  "description": "Complete list of 120+ birthday freebies for 2026 including free food, drinks, desserts, retail deals and beauty gifts from popular restaurants and brands.",
-  "url": "https://happibdayfun.com/",
-  "dateModified": "2026-11-16",
-  "author": {
-    "@type": "Person",
-    "name": "Saksham Aggarwal",
-    "url": "https://happibdayfun.com"
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Happy Birthday ❤️ — 120+ Free Birthday Rewards & Deals 2026",
+    "description": "Complete list of 120+ birthday freebies for 2026 including free food, drinks, desserts, retail deals and beauty gifts from popular restaurants and brands.",
+    "url": "https://happibdayfun.com/",
+    "dateModified": "2026-11-30",
+    "author": {
+      "@type": "Person",
+      "name": "Saksham Aggarwal",
+      "url": "https://sakagg.com"
+    },
+    "mainEntity": {
+      "@type": "ItemList",
+      "name": "Birthday Freebies",
+      "description": "Verified birthday freebies from restaurants, cafes, retail stores, and beauty brands",
+      "numberOfItems": 120,
+      "itemListOrder": "https://schema.org/ItemListUnordered"
+    }
   },
-  "mainEntity": {
-    "@type": "ItemList",
-    "name": "Birthday Freebies",
-    "description": "Verified birthday freebies from restaurants, cafes, retail stores, and beauty brands",
-    "numberOfItems": 120,
-    "itemListOrder": "https://schema.org/ItemListUnordered"
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which birthday freebies require no prior signup?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Walk-in birthday freebies such as Denny's Grand Slam breakfast require no advance app registration—just show valid photo ID on your birthday. Many others allow same-day loyalty signup."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How early should I sign up for restaurant birthday rewards?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Many loyalty programs require joining 7 to 30 days before your birthday to receive your birthday reward voucher automatically."
+        }
+      }
+    ]
   }
-}
+]
 </script>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -563,6 +588,70 @@ footer a:hover { text-decoration: underline; }
 }
 .form-status.ok { color: var(--green); }
 .form-status.err { color: var(--red); }
+
+/* Beehiiv 30-Day Birthday Reminder Bar */
+.reminder-bar {
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.reminder-copy {
+  flex: 1 1 260px;
+}
+.reminder-title {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--fg);
+  display: block;
+}
+.reminder-sub {
+  font-size: 0.71rem;
+  color: var(--fg-dim);
+}
+.reminder-sub a {
+  color: var(--fg-dim);
+  text-decoration: underline;
+}
+.reminder-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.reminder-form select,
+.reminder-form input {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+}
+.reminder-form input {
+  min-width: 185px;
+}
+.reminder-btn {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.reminder-btn:hover { opacity: 0.92; }
 </style>
 </head>
 <body>
@@ -582,6 +671,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="bonus-stack-sub">Combine freebies below with free cashback apps &amp; Prime gifts · Partner links</span>
     </div>
     <div class="bonus-grid" id="bonusGrid"></div>
+  </section>
+
+  <section class="reminder-bar" aria-label="30-Day Birthday Freebie Reminder">
+    <div class="reminder-copy">
+      <span class="reminder-title">🎂 Don't Miss "Prior Signup" Freebies — Get Your 30-Day Reminder</span>
+      <span class="reminder-sub">Free checklist sent before your birthday month &middot; Powered by <a href="https://www.beehiiv.com/?via=saksham-a" data-aff-brand="Beehiiv Partner" data-aff-type="partner_footer" target="_blank" rel="sponsored noopener noreferrer">beehiiv</a></span>
+    </div>
+    <form class="reminder-form" id="beehiivReminderForm">
+      <select id="bdayMonth" aria-label="Your Birthday Month" required>
+        <option value="" disabled selected>Birth month…</option>
+        <option value="january">January</option>
+        <option value="february">February</option>
+        <option value="march">March</option>
+        <option value="april">April</option>
+        <option value="may">May</option>
+        <option value="june">June</option>
+        <option value="july">July</option>
+        <option value="august">August</option>
+        <option value="september">September</option>
+        <option value="october">October</option>
+        <option value="november">November</option>
+        <option value="december">December</option>
+      </select>
+      <input type="email" id="bdayEmail" placeholder="Enter your email…" aria-label="Email address" required>
+      <button type="submit" class="reminder-btn">Remind Me Free</button>
+    </form>
   </section>
 
   <div class="search-wrap">
@@ -660,7 +775,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 
   <footer>
-    <p>&copy; 2026 <a href="https://happibdayfun.com">happibdayfun.com</a> &middot; A <a href="https://sakagg.com" target="_blank" rel="noopener">Sakagg</a> project &middot; Updated November 2026 &middot; <button type="button" class="inline-link-btn" data-open-feedback>Contact / Feedback</button> (<a href="mailto:saksham@sakagg.com">saksham@sakagg.com</a>)</p>
+    <p>&copy; 2026 <a href="https://happibdayfun.com">happibdayfun.com</a> &middot; A <a href="https://sakagg.com" target="_blank" rel="noopener">Sakagg</a> project &middot; <a href="/privacy.html">Privacy &amp; Terms</a> &middot; <a href="https://sakshams-newsletter-65dce2.beehiiv.com/subscribe" target="_blank" rel="noopener">Birthday Newsletter</a> &middot; <button type="button" class="inline-link-btn" data-open-feedback>Contact / Feedback</button> (<a href="mailto:saksham@sakagg.com">saksham@sakagg.com</a>)</p>
     <p style="margin-top:4px">Freebies and rewards are subject to change. Always verify with the brand's official website or app before visiting.</p>
     <p style="margin-top:4px">Affiliate Disclosure: As an Amazon Associate and affiliate partner, happibdayfun.com may earn commissions from qualifying purchases and reward signups at no extra cost to you.</p>
   </footer>
@@ -1195,6 +1310,28 @@ feedbackForm.addEventListener("submit", async e => {
     fbSubmitBtn.disabled = false;
     fbSubmitBtn.textContent = "Send Message";
   }
+});
+
+const BEEHIIV_SUBSCRIBE_URL = "https://sakshams-newsletter-65dce2.beehiiv.com/subscribe";
+document.getElementById("beehiivReminderForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const email = document.getElementById("bdayEmail").value.trim();
+  const month = document.getElementById("bdayMonth").value || "unspecified";
+  if (!email) return;
+
+  if (typeof gtag === "function") {
+    gtag("event", "newsletter_signup", {
+      birth_month: month,
+      provider: "beehiiv"
+    });
+  }
+
+  const target = new URL(BEEHIIV_SUBSCRIBE_URL);
+  target.searchParams.set("email", email);
+  target.searchParams.set("utm_source", "happibdayfun.com");
+  target.searchParams.set("utm_medium", "reminder_bar");
+  target.searchParams.set("utm_campaign", `birth_month_${month}`);
+  window.open(target.toString(), "_blank", "noopener");
 });
 
 renderBonusStack();
